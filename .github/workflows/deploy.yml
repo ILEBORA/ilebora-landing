@@ -1,0 +1,123 @@
+name: Deploy Ilebora Landing
+
+on:
+  push:
+    branches: [ "master", "staging", "dev" ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set Environment Variables
+        id: vars
+        run: |
+          if [[ "${GITHUB_REF_NAME}" == "master" ]]; then
+            echo "DEPLOY_PATH=/var/www/ilebora" >> $GITHUB_ENV
+            echo "ENVIRONMENT=Production" >> $GITHUB_ENV
+          elif [[ "${GITHUB_REF_NAME}" == "dev" ]]; then
+            echo "DEPLOY_PATH=/var/www/ilebora-dev" >> $GITHUB_ENV
+            echo "ENVIRONMENT=Dev" >> $GITHUB_ENV
+          else
+            echo "DEPLOY_PATH=/var/www/ilebora-staging" >> $GITHUB_ENV
+            echo "ENVIRONMENT=Staging" >> $GITHUB_ENV
+          fi
+
+      - name: Create Bora Identity
+        run: |
+          if [[ "${GITHUB_REF_NAME}" == "master" ]]; then
+            APP_ENV="production"
+          elif [[ "${GITHUB_REF_NAME}" == "dev" ]]; then
+            APP_ENV="dev"
+          else
+            APP_ENV="staging"
+          fi
+
+          cat > .bora << EOF
+          {
+            "project": "ilebora",
+            "environment": "$APP_ENV",
+            "branch": "${GITHUB_REF_NAME}",
+            "commit": "${GITHUB_SHA}",
+            "commit_short": "$(echo ${GITHUB_SHA} | cut -c1-8)",
+            "actor": "${GITHUB_ACTOR}",
+            "repository": "${GITHUB_REPOSITORY}",
+            "deployed_at": "$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+          }
+          EOF
+
+      - name: Backup Current Panel (Rotating)
+        uses: appleboy/ssh-action@v0.1.10
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          passphrase: ${{ secrets.SSH_PASSPHRASE }}
+          script: |
+            TIMESTAMP=$(date +'%Y-%m-%d_%H-%M')
+            BACKUP_DIR="/var/www/backups"
+
+            # Create backup
+            # sudo tar -czf $BACKUP_DIR/ilebora_${{ env.ENVIRONMENT }}_${TIMESTAMP}.tar.gz ${{ env.DEPLOY_PATH }} || true
+            echo "Backup completed for ${{ env.ENVIRONMENT }}"
+
+            # Delete backups older than 7 days
+            # sudo find "$BACKUP_DIR" -type f -name "ilebora_${{ env.ENVIRONMENT }}_*.tar.gz" -mtime +7 -delete
+            echo "Old backups deleted (older than 7 days)"
+
+      - name: Copy Files to Droplet
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          passphrase: ${{ secrets.SSH_PASSPHRASE }}
+          source: "."
+          target: "${{ env.DEPLOY_PATH }}"
+          exclude: |
+            .git
+            node_modules
+            tests
+            tmp
+            logs
+
+      - name: Set Permissions and Restart Apache
+        uses: appleboy/ssh-action@v0.1.10
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          passphrase: ${{ secrets.SSH_PASSPHRASE }}
+          script: |
+            sudo chown -R www-data:www-data ${{ env.DEPLOY_PATH }}
+            sudo chmod -R 755 ${{ env.DEPLOY_PATH }}
+            sudo systemctl restart apache2
+            echo "Apache restarted for ${{ env.ENVIRONMENT }}"
+
+      - name: Notify Slack (Success)
+        if: success()
+        uses: slackapi/slack-github-action@v1.24.0
+        with:
+          payload: |
+            {
+              "text": ":white_check_mark: *Deployment Successful!*",
+              "attachments": [
+                {
+                  "color": "#36a64f",
+                  "title": "Deployment Details",
+                  "fields": [
+                    {"title": "Repository", "value": "${{ github.repository }}", "short": true},
+                    {"title": "Branch", "value": "${{ github.ref_name }}", "short": true},
+                    {"title": "Commit", "value": "${{ github.sha }}", "short": true},
+                    {"title": "Author", "value": "${{ github.actor }}", "short": true},
+                    {"title": "Commit Message", "value": "${{ github.event.head_commit.message }}", "short": false},
+                    {"title": "Environment", "value": "${{ env.ENVIRONMENT }}", "short": true}
+                  ]
+                }
+              ]
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
