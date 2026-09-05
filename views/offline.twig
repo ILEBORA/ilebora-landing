@@ -1,0 +1,37 @@
+{% extends "layout.twig" %}
+
+{% block content %}
+
+<section class="page-section offline-page">
+
+    <div class="page-container">
+
+        <div class="about-label">
+            <span></span>
+            Offline
+        </div>
+
+        <h1>
+            You're
+            <span>Offline.</span>
+        </h1>
+
+        <p>
+            Ilebora is still here. This page isn't available
+            from the current offline cache, but you can return
+            to a page you've already visited.
+        </p>
+
+        <a
+            href="{{ base_url }}"
+            class="about-link"
+        >
+            Back Home
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

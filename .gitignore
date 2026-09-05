@@ -1,0 +1,48 @@
+# System / IDE / OS files
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+
+# Backup & temporary directories
+.bck/
+.core/
+.cache/
+.logs/
+.packed/
+
+# Build / deployment artifacts
+*.apk
+*.zip
+*.tar
+*.gz
+
+# Application-specific folders
+install/
+.models/
+assets/uploads/
+
+# Environment and sensitive files
+.env
+
+# Composer dependencies
+/vendor/
+/composer.lock
+
+# Node dependencies
+/node_modules/
+
+# Log files
+*.log
+
+# PHPUnit cache
+phpunit.xml.cache
+
+# IDE settings
+/.idea/
+/.vscode/
+/.realtime/
+
+/modules/Pwa/storage/pwa.json
+
+.bora/ide/
