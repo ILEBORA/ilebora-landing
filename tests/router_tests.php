@@ -4,7 +4,7 @@ require 'vendor/autoload.php';
 
 require_once __DIR__ . '/src/BoraRouter.php';
 
-$router = new BoraRouter(
+$router = new Ilebora\BoraRouter(
     [],
     '/landing',
     [],

@@ -1,9 +1,18 @@
 <?php
 
 require_once __DIR__ . '/vendor/autoload.php';
-require_once __DIR__ . '/src/BoraRouter.php';
-require_once __DIR__ . '/src/BoraController.php';
+// require_once __DIR__ . '/src/EnvLoader.php';
+// require_once __DIR__ . '/src/BoraRouter.php';
+// require_once __DIR__ . '/src/BoraController.php';
 
+use Ilebora\EnvLoader;
+use Ilebora\BoraRouter;
+use Ilebora\BoraController;
+
+EnvLoader::load(__DIR__, 'ilebora-landing');
+
+
+$basePath = $_ENV['APP_BASE_PATH'] ?? '/';
 
 $router = new BoraRouter(
     [],
@@ -21,31 +30,31 @@ define('APP_VERSION', '1.0.0');
 $router->addRoute(
     'GET',
     '/',
-    'BoraController@home'
+    'Ilebora\\BoraController@home'
 );
 
 $router->addRoute(
     'GET',
     '/about',
-    'BoraController@about'
+    'Ilebora\\BoraController@about'
 );
 
 $router->addRoute(
     'GET',
     '/solutions',
-    'BoraController@solutions'
+    'Ilebora\\BoraController@solutions'
 );
 
 $router->addRoute(
     'GET',
     '/impact',
-    'BoraController@impact'
+    'Ilebora\\BoraController@impact'
 );
 
 $router->addRoute(
     'GET',
     '/contact',
-    'BoraController@contact'
+    'Ilebora\\BoraController@contact'
 );
 
 
@@ -56,44 +65,44 @@ $router->addRoute(
 $router->addRoute(
     'GET',
     '/assets',
-    'BoraController@assets'
+    'Ilebora\\BoraController@assets'
 );
 
 $router->addRoute(
     'GET',
     '/assets/libs/{lib:a}/{version:v}/{type:a}/{file:p}',
-    'BoraController@libs'
+    'Ilebora\\BoraController@libs'
 );
 
 $router->addRoute(
     'GET',
     '/assets/plugins/{lib:a}/{plugin:a}/{type:a}/{version:v}',
-    'BoraController@plugins'
+    'Ilebora\\BoraController@plugins'
 );
 
 //
 $router->addRoute(
     'POST',
     '/contact',
-    'BoraController@submitContact'
+    'Ilebora\\BoraController@submitContact'
 );
 
 $router->addRoute(
     'GET',
     '/privacy',
-    'BoraController@privacy'
+    'Ilebora\\BoraController@privacy'
 );
 
 $router->addRoute(
     'GET',
     '/terms',
-    'BoraController@terms'
+    'Ilebora\\BoraController@terms'
 );
 
 $router->addRoute(
     'GET',
     '/join',
-    'BoraController@join'
+    'Ilebora\\BoraController@join'
 );
 
 //
@@ -101,13 +110,13 @@ $router->addRoute(
 $router->addRoute(
     'GET',
     '/manifest.json',
-    'BoraController@manifest'
+    'Ilebora\\BoraController@manifest'
 );
 
 $router->addRoute(
     'GET',
     '/sw.js',
-    'BoraController@serviceWorker'
+    'Ilebora\\BoraController@serviceWorker'
 );
 
 // --------------------------------------------------

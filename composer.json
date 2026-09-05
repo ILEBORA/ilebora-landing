@@ -2,7 +2,15 @@
     "name": "ilebora/technologies",
     "description": "Ilebora Technologies website",
     "type": "project",
+
     "require": {
-        "twig/twig": "^3.0"
+        "twig/twig": "^3.0",
+        "vlucas/phpdotenv": "^5.7"
+    },
+
+    "autoload": {
+        "psr-4": {
+            "Ilebora\\": "src/"
+        }
     }
 }

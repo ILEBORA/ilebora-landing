@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/BoraMail.php';
+namespace Ilebora;
 
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;

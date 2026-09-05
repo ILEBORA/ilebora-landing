@@ -1,4 +1,5 @@
 <?php
+namespace Ilebora;
 
 class BoraRouter{
      
