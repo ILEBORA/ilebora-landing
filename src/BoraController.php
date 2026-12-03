@@ -308,20 +308,20 @@ class BoraController
             return;
         }
 
-        $companyUrl = trim($_POST['company_url'] ?? '');
+        // $companyUrl = trim($_POST['company_url'] ?? '');
 
-        if ($companyUrl !== '') {
+        // if ($companyUrl !== '') {
 
-            // Bot detected.
-            http_response_code(422);
+        //     // Bot detected.
+        //     http_response_code(422);
 
-            echo json_encode([
-                'success' => false,
-                'message' => 'Unable to process your request.'
-            ]);
+        //     echo json_encode([
+        //         'success' => false,
+        //         'message' => 'Unable to process your request.'
+        //     ]);
 
-            return;
-        }
+        //     return;
+        // }
 
         $formTime = (int) ($_POST['form_time'] ?? 0);
 
@@ -467,101 +467,101 @@ class BoraController
             LOCK_EX
         );
     }
-    public function submitContactO()
-    {
-        header('Content-Type: application/json');
+    // public function submitContactO()
+    // {
+    //     header('Content-Type: application/json');
 
-        $name = trim($_POST['name'] ?? '');
-        $email = trim($_POST['email'] ?? '');
-        $subject = trim($_POST['subject'] ?? '');
-        $message = trim($_POST['message'] ?? '');
-
-
-        if ($name === '') {
-
-            http_response_code(422);
-
-            echo json_encode([
-                'success' => false,
-                'message' => 'Please enter your name.'
-            ]);
-
-            return;
-        }
+    //     $name = trim($_POST['name'] ?? '');
+    //     $email = trim($_POST['email'] ?? '');
+    //     $subject = trim($_POST['subject'] ?? '');
+    //     $message = trim($_POST['message'] ?? '');
 
 
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    //     if ($name === '') {
 
-            http_response_code(422);
+    //         http_response_code(422);
 
-            echo json_encode([
-                'success' => false,
-                'message' => 'Please enter a valid email address.'
-            ]);
+    //         echo json_encode([
+    //             'success' => false,
+    //             'message' => 'Please enter your name.'
+    //         ]);
 
-            return;
-        }
-
-
-        if ($message === '') {
-
-            http_response_code(422);
-
-            echo json_encode([
-                'success' => false,
-                'message' => 'Please tell us a little about your project.'
-            ]);
-
-            return;
-        }
+    //         return;
+    //     }
 
 
-        // send message
-        if (!$name || !$email || !$message) {
+    //     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
-            http_response_code(422);
+    //         http_response_code(422);
+
+    //         echo json_encode([
+    //             'success' => false,
+    //             'message' => 'Please enter a valid email address.'
+    //         ]);
+
+    //         return;
+    //     }
+
+
+    //     if ($message === '') {
+
+    //         http_response_code(422);
+
+    //         echo json_encode([
+    //             'success' => false,
+    //             'message' => 'Please tell us a little about your project.'
+    //         ]);
+
+    //         return;
+    //     }
+
+
+    //     // send message
+    //     if (!$name || !$email || !$message) {
+
+    //         http_response_code(422);
     
-            echo json_encode([
-                'success' => false,
-                'message' => 'Please complete the required fields.'
-            ]);
+    //         echo json_encode([
+    //             'success' => false,
+    //             'message' => 'Please complete the required fields.'
+    //         ]);
     
-            return;
-        }
+    //         return;
+    //     }
     
-        $mail = new BoraMail();
+    //     $mail = new BoraMail();
     
-        $body = "
-            <h2>New Ilebora Website Enquiry</h2>
+    //     $body = "
+    //         <h2>New Ilebora Website Enquiry</h2>
     
-            <p><strong>Name:</strong> {$name}</p>
-            <p><strong>Email:</strong> {$email}</p>
-            <p><strong>Subject:</strong> {$subject}</p>
+    //         <p><strong>Name:</strong> {$name}</p>
+    //         <p><strong>Email:</strong> {$email}</p>
+    //         <p><strong>Subject:</strong> {$subject}</p>
     
-            <hr>
+    //         <hr>
     
-            <p>
-                " . nl2br(htmlspecialchars($message)) . "
-            </p>
-        ";
+    //         <p>
+    //             " . nl2br(htmlspecialchars($message)) . "
+    //         </p>
+    //     ";
     
-        $response = $mail->send(
-            'ileboratech@gmail.com',
-            'Website Enquiry: ' . ($subject ?: 'New Message'),
-            $body,
-            $email
-        );
+    //     $response = $mail->send(
+    //         'ileboratech@gmail.com',
+    //         'Website Enquiry: ' . ($subject ?: 'New Message'),
+    //         $body,
+    //         $email
+    //     );
     
-        header('Content-Type: application/json');
+    //     header('Content-Type: application/json');
     
-        echo json_encode([
-            'success' => $response['success'],
-            'message' => $response['success']
-                ? 'Thanks. Your message has been sent.'
-                : 'We could not send your message right now.'
-        ]);
+    //     echo json_encode([
+    //         'success' => $response['success'],
+    //         'message' => $response['success']
+    //             ? 'Thanks. Your message has been sent.'
+    //             : 'We could not send your message right now.'
+    //     ]);
 
-    }
+    // }
 
     public function privacy()
     {
