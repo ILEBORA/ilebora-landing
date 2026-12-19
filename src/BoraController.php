@@ -25,8 +25,29 @@ class BoraController
         return $twig;
     }
 
-
     protected function render(
+        string $template,
+        array $data = []
+    ): void {
+    
+        $data['version'] = APP_VERSION;
+    
+        $basePath = '/' . trim(
+            $_ENV['APP_BASE_PATH'] ?? '/',
+            '/'
+        );
+    
+        $data['base_url'] = $basePath === '/'
+            ? '/'
+            : $basePath . '/';
+    
+        echo $this->twig()->render(
+            $template,
+            $data
+        );
+    }
+
+    protected function renderO(
         string $template,
         array $data = []
     ): void {
