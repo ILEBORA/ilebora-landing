@@ -1,0 +1,18 @@
+[
+    {
+      "relation": [
+        "delegate_permission/common.handle_all_urls",
+        "delegate_permission/common.get_login_creds"
+      ],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "co.ke.ilebora.twa",
+        "sha256_cert_fingerprints": [
+          "AF:F4:41:1C:E8:6A:CE:62:0D:E2:EE:32:64:E0:B2:D6:75:54:05:CD:35:CB:23:53:EE:53:1F:77:18:BE:B1:57",
+          "53:5C:A1:C9:21:E7:B2:99:D5:64:39:33:BD:34:84:04:14:28:FD:15:F3:00:5D:6D:EE:43:50:EE:94:1A:0B:2F",
+          "CB:5A:3A:A6:EA:04:9C:F3:28:7B:DE:B7:D9:68:D8:9A:CE:4A:18:20:95:EE:A9:6D:62:79:7F:13:E7:17:CB:28",
+          "BA:35:22:D6:F6:13:E5:8F:6C:3C:B9:21:CB:2E:83:79:41:DC:39:60:C9:5C:A2:F3:E4:87:61:B5:3A:F2:23:5C"
+        ]
+      }
+    }
+  ]
